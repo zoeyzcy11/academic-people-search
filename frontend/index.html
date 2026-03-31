@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ConfLink | 顶会职位检索</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231d4f89'/%3E%3Ctext x='32' y='41' font-size='30' text-anchor='middle' fill='white' font-family='Arial'%3EC%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+SC:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="header-card">
+        <div class="title-row">
+          <div class="brand-logo" aria-hidden="true">
+            <span class="brand-ring ring-a"></span>
+            <span class="brand-ring ring-b"></span>
+            <span class="brand-core-dot"></span>
+          </div>
+          <h1>学术顶会资源</h1>
+          <p>输入会议名称或简称，快速查看该会议公开职位人员及对应高校。</p>
+        </div>
+
+        <label class="search-box" for="conference-search">
+          <span>会议搜索</span>
+          <input id="conference-search" type="search" placeholder="例如：CVPR、NeurIPS、ICLR、KDD" />
+        </label>
+        <div class="conference-kpis" id="conference-kpis"></div>
+
+        <div class="search-list" id="search-list"></div>
+      </header>
+
+      <section class="result-grid">
+        <article class="panel">
+          <div class="panel-head">
+            <h2 id="conference-title">请选择会议</h2>
+            <a id="conference-link" class="source-link" href="#" target="_blank" rel="noreferrer">会议官网</a>
+          </div>
+          <div class="meta-grid" id="conference-meta"></div>
+          <div class="role-tabs" id="role-tabs"></div>
+          <div class="view-tabs" id="view-tabs">
+            <button class="view-tab active" data-view="card" type="button">卡片视图</button>
+            <button class="view-tab" data-view="table" type="button">表格视图</button>
+          </div>
+          <div class="cards-wrap" id="cards-wrap"></div>
+          <div class="table-wrap" id="role-table-wrap">
+            <table class="role-table">
+              <thead>
+                <tr>
+                  <th>人员</th>
+                  <th>匹配度</th>
+                  <th>主页</th>
+                  <th>单位</th>
+                  <th>职位</th>
+                  <th>来源</th>
+                  <th>国家</th>
+                </tr>
+              </thead>
+              <tbody id="role-table-body">
+                <tr>
+                  <td colspan="7" class="empty-cell">先在上方搜索并选择一个会议。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="panel-head secondary-head">
+            <h2>高校汇总</h2>
+          </div>
+          <div class="institution-list" id="institution-list">
+            <div class="empty-state">选择会议后显示该会议涉及高校及人数。</div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
